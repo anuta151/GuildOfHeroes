@@ -49,7 +49,14 @@ Computer pc1 = new Computer("ASUS ROG", "Intel Core i7", 16, 120000);
 Computer pc2 = new Computer("MacBook Pro", "Apple M2", 8, 150000);
 Computer pc3 = new Computer("Lenovo IdeaPad", "AMD Ryzen 5", 16, 65000);
 
-pc1.RamSize = 32;
+Console.WriteLine($"ОЗУ pc1 до апгрейда: {pc1.RamSize}ГБ");
+pc1.UpgradeRam(16); // Допустимый апгрейд
+Console.WriteLine($"ОЗУ pc1 после апгрейда на 16: {pc1.RamSize}ГБ");
+
+pc1.UpgradeRam(-5); // Недопустимый апгрейд
+Console.WriteLine($"ОЗУ pc1 после неверного апгрейда: {pc1.RamSize}ГБ");
+
+Console.WriteLine($"\nКомпьютер 2 (не изменился): {pc2.Model}, ОЗУ: {pc2.RamSize}ГБ");
 
 Console.WriteLine($"Компьютер 1: {pc1.Model}, Процессор: {pc1.Processor}, ОЗУ: {pc1.RamSize}ГБ, Цена: {pc1.Price} руб.");
 Console.WriteLine($"Компьютер 2: {pc2.Model}, Процессор: {pc2.Processor}, ОЗУ: {pc2.RamSize}ГБ, Цена: {pc2.Price} руб.");
