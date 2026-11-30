@@ -16,7 +16,7 @@ public class Computer {
     public Computer(string model, string processor, int ramSize, int price) {
         Model = model;
         Processor = processor;
-        RamSize = ramSize; // Пройдет через проверку в set
+        RamSize = ramSize;
         Price = price;
     }
 

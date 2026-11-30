@@ -8,7 +8,7 @@ public class Hero {
                 _name = "Безымянный герой";
                 return;
             }
-            _name = value.Trim(); // Убирает пробелы по краям
+            _name = value.Trim();
         }
     }
 
@@ -50,7 +50,7 @@ public class Hero {
 
     public void GainExperience(int amount) {
         if (amount <= 0) return;
-        if (amount > 2147483647 - Experience) return; // Защита от переполнения
+        if (amount > 2147483647 - Experience) return;
         Experience += amount;
     }
 
@@ -64,4 +64,4 @@ public class Hero {
                $"Уровень: {Level}\n" +
                $"Опыт: {Experience}";
     }
-} 
+}
