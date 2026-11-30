@@ -1,4 +1,4 @@
-﻿// 1. ГИЛЬДИЯ ГЕРОЕВ
+﻿
 Hero yaroslav = new Hero("Ярослав", 100);
 Hero anastasia = new Hero("Анастасия", 90);
 Hero artem = new Hero("Артём", 120);
@@ -9,45 +9,46 @@ alexander.TakeDamage(10);
 alexander.Heal(10);
 
 Guild guild = new Guild("Гильдия героев");
-guild.Heroes.Add(yaroslav);
-guild.Heroes.Add(anastasia);
-guild.Heroes.Add(artem);
-guild.Heroes.Add(alexander);
-guild.Heroes.Add(sergey);
+guild.AddHero(yaroslav);
+guild.AddHero(anastasia);
+guild.AddHero(artem);
+guild.AddHero(alexander);
+guild.AddHero(sergey);
+
+List<Hero> members = guild.GetMembers();
 
 Console.WriteLine($">>> {guild.Name}: перекличка <<<");
-Console.WriteLine($"Участников: {guild.Heroes.Count}");
+Console.WriteLine($"Участников: {guild.MemberCount}");
 
-if (guild.Heroes.Count > 0) {
-    Console.WriteLine($"Первый: {guild.Heroes[0].Name}");
-    Console.WriteLine($"Последний: {guild.Heroes[guild.Heroes.Count - 1].Name}");
+if (members.Count > 0) {
+    Console.WriteLine($"Первый: {members[0].Name}");
+    Console.WriteLine($"Последний: {members[members.Count - 1].Name}");
 }
 
 Console.WriteLine();
-foreach (Hero hero in guild.Heroes) {
+foreach (Hero hero in members) {
     Console.WriteLine(hero.GetInfo());
     Console.WriteLine();
 }
 
-int strongCount = 0;
-foreach (Hero hero in guild.Heroes) {
-    if (hero.Health >= 120) {
-        strongCount += 1;
-    }
+Hero? found = guild.FindHeroByName(" аРтЁм ");
+if (found != null) {
+    Console.WriteLine($"Найден по запросу « аРтЁм »: {found.Name}");
+} else {
+    Console.WriteLine("По запросу « аРтЁм » никого нет.");
 }
-Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {strongCount}");
 
-if (guild.Heroes.Count > 0) {
-    Hero strongest = guild.Heroes[0];
-    foreach (Hero hero in guild.Heroes) {
-        if (hero.Health > strongest.Health) {
-            strongest = hero;
-        }
-    }
+Console.WriteLine($"Повтор Александра принят: {guild.AddHero(alexander)}");
+Console.WriteLine($"Удалён отсутствующий: {guild.RemoveHero("Борис")}");
+Console.WriteLine($"Участников после проверок: {guild.MemberCount}");
+
+Console.WriteLine($"Могут нести тяжёлые ящики (здоровье от 120): {guild.CountHealthy(120)}");
+
+Hero? strongest = guild.FindStrongest();
+if (strongest != null) {
     Console.WriteLine($"Самый здоровый: {strongest.Name} ({strongest.Health})");
 }
 
-// 2. ЛИЧНЫЙ ПРОЕКТ (КОМПЬЮТЕРЫ)
 Console.WriteLine();
 Console.WriteLine("Мой личный проект (Склад компьютеров):");
 
@@ -57,24 +58,17 @@ Computer pc3 = new Computer("Lenovo IdeaPad", "AMD Ryzen 5", 16, 65000);
 Computer pc4 = new Computer("Acer Aspire", "Intel Core i3", 8, 45000);
 
 ComputerCollection myStore = new ComputerCollection("Мой компьютерный магазин");
-myStore.Computers.Add(pc1);
-myStore.Computers.Add(pc2);
-myStore.Computers.Add(pc3);
-myStore.Computers.Add(pc4);
+myStore.AddComputer(pc1);
+myStore.AddComputer(pc2);
+myStore.AddComputer(pc3);
+myStore.AddComputer(pc4);
 
-Console.WriteLine($"Всего компьютеров на складе: {myStore.Computers.Count}");
-Console.WriteLine($"Первый: {myStore.Computers[0].Model}");
-Console.WriteLine($"Последний: {myStore.Computers[myStore.Computers.Count - 1].Model}");
+Console.WriteLine($"Всего компьютеров: {myStore.Count}");
 
-Console.WriteLine();
-foreach (Computer comp in myStore.Computers) {
-    Console.WriteLine($"Модель: {comp.Model}, ОЗУ: {comp.RamSize}ГБ, Цена: {comp.Price} руб.");
+Computer? foundPc = myStore.FindByModel("  macbook PRO ");
+if (foundPc != null) {
+    Console.WriteLine($"Найден по запросу: {foundPc.Model}");
 }
 
-int goodRamCount = 0;
-foreach (Computer comp in myStore.Computers) {
-    if (comp.RamSize >= 16) {
-        goodRamCount++;
-    }
-}
-Console.WriteLine($"Компьютеров с ОЗУ от 16ГБ: {goodRamCount}");
+Console.WriteLine($"Повтор ASUS ROG принят: {myStore.AddComputer(pc1)}");
+Console.WriteLine($"Компьютеров с ОЗУ от 16ГБ: {myStore.CountWithRam(16)}");
