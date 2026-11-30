@@ -4,7 +4,7 @@
 Hero yaroslav = new Hero("Ярослав", 100);
 Hero anastasia = new Hero("Анастасия", 90);
 Hero artem = new Hero("Артём", 120);
-Hero alexander = new Hero("   Александр   ", 150);
+Hero alexander = new Hero("Александр", 150);
 Hero sergey = new Hero("Сергей", 110);
 
 alexander.TakeDamage(10);
@@ -22,24 +22,29 @@ Console.WriteLine();
 
 QuestBoard board = new QuestBoard(guild);
 
-Quest floatQuest = new Quest(101, "Вернуть поплавок", 100, 30);
-Console.WriteLine($"Поручение добавлено: {board.AddQuest(floatQuest)}");
-Console.WriteLine($">>> №{floatQuest.Id}: {floatQuest.Title} <<<");
+board.AddQuest(new Quest(101, "Вернуть поплавок", 100, 30));
+board.TryAssign(101, "Сергей");
+board.TryComplete(101);
 
-Console.WriteLine($"Назначение Сергея: {board.TryAssign(101, " сЕрГеЙ ")}");
-Hero? assigned = floatQuest.AssignedHero;
-if (assigned != null) {
-    Console.WriteLine($"Исполнитель: {assigned.Name}");
-}
-Console.WriteLine($"Опыт после назначения: {sergey.Experience}");
+board.AddQuest(new Quest(102, "Проверить нижнюю площадку", 100, 10));
+board.AddQuest(new Quest(103, "Снять мерки для насоса больницы", 100, 20));
+board.AddQuest(new Quest(104, "Обследовать ответвление", 100, 15));
 
-Console.WriteLine($"Завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после завершения: {sergey.Experience}");
-Console.WriteLine($"Повторное завершение: {board.TryComplete(101)}");
-Console.WriteLine($"Опыт после повтора: {sergey.Experience}");
+Console.WriteLine($"Сергей на №102: {board.TryAssign(102, "Сергей")}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Отмена №102: {board.TryCancel(102)}");
+Console.WriteLine($"Сергей на №103: {board.TryAssign(103, "Сергей")}");
+Console.WriteLine($"Завершение №103: {board.TryComplete(103)}");
+Console.WriteLine($"Ярослав на №104: {board.TryAssign(104, "Ярослав")}");
+Console.WriteLine($"Удалить Сергея: {board.TryRemoveMember("Сергей")}");
 
 Console.WriteLine();
-Console.WriteLine(floatQuest.GetInfo());
+List<Quest> quests = board.GetQuests();
+foreach (Quest quest in quests) {
+    Console.WriteLine(quest.GetInfo());
+}
+
+Console.WriteLine();
 Console.WriteLine(sergey.GetInfo());
 
 
@@ -48,19 +53,23 @@ Console.WriteLine();
 Console.WriteLine("Мой личный проект (Склад компьютеров):");
 
 Computer pc1 = new Computer("ASUS ROG", "Intel Core i7", 16, 120000);
-Computer pc2 = new Computer("MacBook Pro", "Apple M2", 8, 150000);
-
 ComputerCollection myStore = new ComputerCollection("Мой компьютерный магазин");
 myStore.AddComputer(pc1);
-myStore.AddComputer(pc2);
 
+List<Order> allOrders = new List<Order>();
 Order order1 = new Order(1);
-Console.WriteLine($"Заказ создан: {order1.TryStart(pc1)}");
-Console.WriteLine($"ОЗУ до заказа: {pc1.RamSize}ГБ");
-Console.WriteLine($"Заказ выполнен: {order1.TryFinish()}");
+Order order2 = new Order(2);
+
+Console.WriteLine($"Заказ 1 на pc1: {order1.TryStart(pc1)}");
+Console.WriteLine($"Заказ 2 на pc1: {order2.TryStart(pc1)}"); // Ошибка из-за проверки занятости
+
+allOrders.Add(order1);
+allOrders.Add(order2);
+
+if (myStore.IsBusy(pc1, allOrders)) {
+    Console.WriteLine("Компьютер занят заказом №1, второй заказ отклонен.");
+}
+
+order1.TryFinish();
+Console.WriteLine($"Заказ 1 завершен: {order1.Status}");
 Console.WriteLine($"ОЗУ после заказа: {pc1.RamSize}ГБ");
-
-Console.WriteLine($"Повторное выполнение: {order1.TryFinish()}");
-Console.WriteLine($"ОЗУ после повтора: {pc1.RamSize}ГБ");
-
-Console.WriteLine(order1.GetInfo());

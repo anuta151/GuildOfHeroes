@@ -1,36 +1,38 @@
 public class Order {
     public int Id { get; private set; }
     public Computer? AssignedComputer { get; private set; }
-    public bool IsCompleted { get; private set; }
+    public OrderStatus Status { get; private set; }
 
     public Order(int id) {
         Id = id;
         AssignedComputer = null;
-        IsCompleted = false;
+        Status = OrderStatus.Open;
     }
 
     public bool TryStart(Computer comp) {
-        if (IsCompleted) return false;
-        if (AssignedComputer != null) return false;
-        
+        if (Status != OrderStatus.Open) return false;
         AssignedComputer = comp;
+        Status = OrderStatus.Active;
         return true;
     }
 
     public bool TryFinish() {
-        if (IsCompleted) return false;
+        if (Status != OrderStatus.Active) return false;
         if (AssignedComputer == null) return false;
-
-        // При завершении заказа делаем апгрейд ОЗУ
         AssignedComputer.UpgradeRam(8);
-        IsCompleted = true;
+        Status = OrderStatus.Completed;
+        return true;
+    }
+
+    public bool TryCancel() {
+        if (Status != OrderStatus.Open && Status != OrderStatus.Active) return false;
+        Status = OrderStatus.Cancelled;
         return true;
     }
 
     public string GetInfo() {
         string compText = "не назначен";
         if (AssignedComputer != null) compText = AssignedComputer.Model;
-        string doneText = IsCompleted ? "да" : "нет";
-        return $"Заказ №{Id}: компьютер {compText}, выполнен: {doneText}";
+        return $"Заказ №{Id}: компьютер {compText}, статус: {Status}";
     }
 }

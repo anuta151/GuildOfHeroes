@@ -54,4 +54,14 @@ public class ComputerCollection {
         }
         return count;
     }
+
+    // НОВЫЙ МЕТОД: Проверяем, занят ли компьютер прямо сейчас
+    public bool IsBusy(Computer comp, List<Order> allOrders) {
+        foreach (Order order in allOrders) {
+            if (order.Status == OrderStatus.Active && order.AssignedComputer == comp) {
+                return true;
+            }
+        }
+        return false;
+    }
 }
