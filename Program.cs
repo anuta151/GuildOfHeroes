@@ -2,39 +2,54 @@
 Hero anastasia = new Hero("Анастасия", 90);
 Hero artem = new Hero("Артём", 120);
 
-// проверка независимости объектов
-yaroslav.Health = 75; 
+Console.WriteLine($"До вызовов: {yaroslav.Health}, {anastasia.Health}, {artem.Health}");
 
-Console.WriteLine(">>> Герой 1 <<<");
-Console.WriteLine($"Имя: {yaroslav.Name}");
-Console.WriteLine($"Здоровье: {yaroslav.Health}");
-Console.WriteLine($"Уровень: {yaroslav.Level}");
-Console.WriteLine($"Опыт: {yaroslav.Experience}");
+yaroslav.TakeDamage(25);
+anastasia.TakeDamage(30);
+
+Console.WriteLine($"После вызовов: {yaroslav.Health}, {anastasia.Health}, {artem.Health}");
+
+yaroslav.TakeDamage(-20);
+Console.WriteLine($"После неверного урона: {yaroslav.Health}");
+
+artem.TakeDamage(200);
+Console.WriteLine($"После сильного урона, Артём: {artem.Health}");
+
+yaroslav.Heal(10);
+yaroslav.GainExperience(40);
+yaroslav.GainExperience(25);
+
+Console.WriteLine($"После лечения, Ярослав: {yaroslav.Health}");
+Console.WriteLine($"Опыт Ярослава: {yaroslav.Experience}");
+
+bool yaroslavAlive = yaroslav.IsAlive();
+Console.WriteLine($"Ярослав жив: {yaroslavAlive}");
+Console.WriteLine($"Артём жив: {artem.IsAlive()}");
+
+if (yaroslavAlive) {
+    Console.WriteLine("Ярослав может продолжать приключение.");
+} else {
+    Console.WriteLine("Ярослав больше не может сражаться.");
+}
+
+string info = yaroslav.GetInfo();
+Console.WriteLine("Строка получена. Сейчас выведем её:");
+Console.WriteLine(info);
 
 Console.WriteLine();
-
-Console.WriteLine(">>> Герой 2 <<<");
-Console.WriteLine($"Имя: {anastasia.Name}");
-Console.WriteLine($"Здоровье: {anastasia.Health}");
-Console.WriteLine($"Уровень: {anastasia.Level}");
-Console.WriteLine($"Опыт: {anastasia.Experience}");
-
+Console.WriteLine(anastasia.GetInfo());
 Console.WriteLine();
-
-Console.WriteLine(">>> Герой 3 <<<");
-Console.WriteLine($"Имя: {artem.Name}");
-Console.WriteLine($"Здоровье: {artem.Health}");
-Console.WriteLine($"Уровень: {artem.Level}");
-Console.WriteLine($"Опыт: {artem.Experience}");
+Console.WriteLine(artem.GetInfo());
 
 
-// 
-Console.WriteLine("\n Мой личный проект (Компьютеры)");
+//ЛИЧНЫЙ ПРОЕКТ (КОМПЬЮТЕРЫ)
+
+Console.WriteLine("\n=== Мой личный проект (Компьютеры) ===");
 Computer pc1 = new Computer("ASUS ROG", "Intel Core i7", 16, 120000);
 Computer pc2 = new Computer("MacBook Pro", "Apple M2", 8, 150000);
 Computer pc3 = new Computer("Lenovo IdeaPad", "AMD Ryzen 5", 16, 65000);
 
-pc1.RamSize = 32; // Сделали апгрейд только первому компьютеру
+pc1.RamSize = 32;
 
 Console.WriteLine($"Компьютер 1: {pc1.Model}, Процессор: {pc1.Processor}, ОЗУ: {pc1.RamSize}ГБ, Цена: {pc1.Price} руб.");
 Console.WriteLine($"Компьютер 2: {pc2.Model}, Процессор: {pc2.Processor}, ОЗУ: {pc2.RamSize}ГБ, Цена: {pc2.Price} руб.");
